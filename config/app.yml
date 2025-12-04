@@ -1,0 +1,8 @@
+app:
+  debug: true
+  host: 127.0.0.1
+  port: 5000
+  secret_key: "replace-with-a-secure-key"
+
+database:
+  uri: "mysql+pymysql://root:Mysql26@localhost:3306/upl_db"
