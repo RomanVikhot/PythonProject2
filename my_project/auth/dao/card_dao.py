@@ -10,6 +10,12 @@ class CardDAO:
     def get_by_id(card_id):
         return Card.query.get(card_id)
 
+        # === НОВИЙ МЕТОД ===
+    @staticmethod
+    def get_by_player_id(player_id):
+         return Card.query.filter_by(player_id=player_id).all()
+        # ===================
+
     @staticmethod
     def create(card_data):
         card = Card(**card_data)
@@ -36,3 +42,4 @@ class CardDAO:
         db.session.delete(card)
         db.session.commit()
         return card
+

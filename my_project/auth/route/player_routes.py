@@ -4,6 +4,15 @@ from my_project.auth.controller.player_controller import PlayerController
 # Створюємо Blueprint для гравців
 player_bp = Blueprint('players', __name__, url_prefix='/api/players')
 
+
+
+# === НОВИЙ РОУТ ДЛЯ СТАТИСТИКИ ===
+@player_bp.route('/full-stats', methods=['GET'])
+def get_full_stats():
+    # Цей метод поверне гравців з вкладеними масивами голів та карток
+    return jsonify(PlayerController.get_players_full_stats())
+# =================================
+
 @player_bp.route('', methods=['GET'])
 def get_players():
     players = PlayerController.get_all_players()

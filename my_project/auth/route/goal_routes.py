@@ -3,6 +3,14 @@ from my_project.auth.controller.goal_controller import GoalController
 
 goal_bp = Blueprint('goals', __name__)
 
+# === НОВИЙ РОУТ ДЛЯ РОЗШИРЕНОГО СПИСКУ ===
+@goal_bp.route('/with-players', methods=['GET'])
+def get_goals_expanded():
+    # Цей метод поверне голи разом з іменами гравців
+    return jsonify(GoalController.get_goals_with_players())
+# =========================================
+
+
 @goal_bp.route('', methods=['GET'])
 def get_goals():
     goals = GoalController.get_all_goals()
@@ -32,3 +40,5 @@ def update_goal(goal_id):
 def delete_goal(goal_id):
     goal = GoalController.delete_goal(goal_id)
     return jsonify({"deleted": bool(goal)})
+
+

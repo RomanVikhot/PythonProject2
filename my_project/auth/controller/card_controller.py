@@ -31,3 +31,7 @@ class CardController:
     @staticmethod
     def delete_card(card_id):
         return CardDAO.delete(card_id)
+
+
+
+

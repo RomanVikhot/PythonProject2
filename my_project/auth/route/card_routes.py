@@ -32,3 +32,8 @@ def update_card(card_id):
 def delete_card(card_id):
     card = CardController.delete_card(card_id)
     return jsonify({"deleted": bool(card)})
+
+
+
+
+

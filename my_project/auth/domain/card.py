@@ -19,3 +19,6 @@ class Card(db.Model):
             "card_type": self.card_type,
             "minute_of_card": self.minute_of_card
         }
+
+
+

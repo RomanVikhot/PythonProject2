@@ -36,6 +36,10 @@ from my_project.auth.route.card_routes import card_bp
 
 app.register_blueprint(card_bp, url_prefix="/api/cards")
 app.register_blueprint(goal_bp, url_prefix="/api/goals")
+
+
+from my_project.auth.route.lab_routes import lab_bp
+app.register_blueprint(lab_bp)
 @app.route("/")
 def home():
     return "Flask + MySQL підключення успішне!"

@@ -10,6 +10,12 @@ class GoalDAO:
     def get_by_id(goal_id):
         return Goal.query.get(goal_id)
 
+        # === НОВИЙ МЕТОД ===
+    @staticmethod
+    def get_by_player_id(player_id):
+        return Goal.query.filter_by(player_id=player_id).all()
+        # ===================
+
     @staticmethod
     def create(goal_data):
         goal = Goal(**goal_data)

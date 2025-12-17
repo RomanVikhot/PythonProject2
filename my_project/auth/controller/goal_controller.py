@@ -1,5 +1,6 @@
 from sqlalchemy.exc import IntegrityError
 from my_project.auth.dao.goal_dao import GoalDAO
+from my_project.auth.dao.player_dao import PlayerDAO
 
 
 class GoalController:
@@ -39,3 +40,74 @@ class GoalController:
     @staticmethod
     def delete_goal(goal_id):
         return GoalDAO.delete(goal_id)
+
+        # === НОВИЙ МЕТОД: ГОЛИ З ІМЕНАМИ (M:1) ===
+    @staticmethod
+    def get_goals_with_players():
+            goals = GoalDAO.get_all()
+            result = []
+
+            for goal in goals:
+                goal_data = goal.to_dict()
+
+                # Шукаємо гравця по ID
+                player = PlayerDAO.get_by_id(goal.player_id)
+
+                if player:
+                    goal_data['player_name'] = f"{player.first_name} {player.last_name}"
+                else:
+                    goal_data['player_name'] = "Unknown Player"
+
+                result.append(goal_data)
+
+            return result
+
+    @staticmethod
+    def get_goals_with_players():
+        goals = GoalDAO.get_all()
+        result = []
+
+        for goal in goals:
+            goal_data = goal.to_dict()
+
+            # Знаходимо гравця, щоб дізнатися ім'я
+            player = PlayerDAO.get_by_id(goal.player_id)
+
+            # Додаємо дані про гравця прямо в об'єкт голу
+            if player:
+                goal_data['player_info'] = {
+                    "id": player.player_id,
+                    "full_name": f"{player.first_name} {player.last_name}",
+                    "team_id": player.team_id
+                }
+            else:
+                goal_data['player_info'] = "Невідомий гравець"
+
+            result.append(goal_data)
+
+        return result
+
+    @staticmethod
+    def get_goals_with_players():
+        goals = GoalDAO.get_all()
+        result = []
+
+        for goal in goals:
+            goal_data = goal.to_dict()
+
+            # Знаходимо гравця, щоб дізнатися ім'я
+            player = PlayerDAO.get_by_id(goal.player_id)
+
+            # Додаємо дані про гравця прямо в об'єкт голу
+            if player:
+                goal_data['player_info'] = {
+                    "id": player.player_id,
+                    "full_name": f"{player.first_name} {player.last_name}",
+                    "team_id": player.team_id
+                }
+            else:
+                goal_data['player_info'] = "Невідомий гравець"
+
+            result.append(goal_data)
+
+        return result
